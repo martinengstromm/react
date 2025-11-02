@@ -6,7 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SECA - Digital Marketing</title>
     <link rel="stylesheet" href="style.css"> <!-- Länkar till CSS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- jQuery UI (lokal version) -->
+    <link rel="stylesheet" href="jquery-ui-1.14.1.custom/jquery-ui.css">
+    <script src="jquery-ui-1.14.1.custom/jquery-ui.min.js"></script>
     <script src="script.js" defer></script> <!-- Länkar till JS -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap">
     <link href="https://fonts.googleapis.com/css2?family=Libre+Barcode+39+Extended&display=swap" rel="stylesheet">
@@ -32,12 +37,19 @@
             <!-- Logotyp i mitten -->
             <h1 class="logo">Seca</h1>
 
-            <div class="contact">
-                <p class="marketing-text">Marketing</p>
-                <a href="mailto:info@secamarketing.se" class="email">
+            <!-- Ny div för knappen och kontakt -->
+            <div class="header-right">
+                <!-- Knapp för att visa meddelande -->
+                <button id="showMessageBtn" class="message-button">Show Message</button>
+
+
+                <div class="contact">
+                    <p class="marketing-text">Marketing</p>
+                    <a href="mailto:info@secamarketing.se" class="email">
                     <img src="img/icon.svg" alt="Mail-ikon" class="mail-icon">
                     info@secamarketing.se
-                </a>
+                    </a>
+                </div>
             </div>
         </div>
     </header>
@@ -99,7 +111,10 @@
         <div class="container">
             <!-- Gymbilden -->
             <div class="results-image">
-                <img src="img/viktBild.svg" alt="Gym med skivstång">
+                <img class="random-bg" src="img/viktBild.svg" alt="Gym med skivstång">
+                <img class="random-bg" src="img/resultatbildnrtre.jpg" alt="Gym interiör">
+                <img class="random-bg" src="img/resultatbildnrfyra.jpg" alt="Träningsutrustning">
+
                 <img src="img/W4L.svg" alt="Wellned 4 life logotyp">
             </div>
 
@@ -169,18 +184,24 @@
                 <form action="mailto:info@secamarketing.se" method="post" enctype="text/plain" class="contact-form">
                     <div class="form-group">
                         <img src="img/accountcircleIkon.svg" alt="Person ikon">
-                        <input type="text" id="firstname" name="firstname" placeholder="Förnamn *" required>
-                        <input type="text" id="lastname" name="lastname" placeholder="Efternamn *" required>
+                        <input type="text" id="firstname" name="firstname" placeholder="Förnamn *" 
+                            onfocus="focusInput(this)" onblur="blurInput(this)" required>
+                        <input type="text" id="lastname" name="lastname" placeholder="Efternamn *" 
+                            onfocus="focusInput(this)" onblur="blurInput(this)" required>
                     </div>
                     <div class="form-group">
                         <img src="img/viktIkon.svg" alt="Gym ikon">
-                        <input type="text" id="gymname" name="gymname" placeholder="Namn på ditt gym *" required>
-                        <input type="number" id="members" name="members" placeholder="Antal medlemmar *" required>
+                        <input type="text" id="gymname" name="gymname" placeholder="Namn på ditt gym *" 
+                            onfocus="focusInput(this)" onblur="blurInput(this)" required>
+                        <input type="number" id="members" name="members" placeholder="Antal medlemmar *" 
+                            onfocus="focusInput(this)" onblur="blurInput(this)" required>
                     </div>
                     <div class="form-group">
                         <img src="img/mailIkon.svg" alt="Mail ikon">
-                        <input type="email" id="email" name="email" placeholder="E-post *" required>
-                        <input type="tel" id="phone" name="phone" placeholder="Telefon *" required>
+                        <input type="email" id="email" name="email" placeholder="E-post *" 
+                            onfocus="focusInput(this)" onblur="blurInput(this)" required>
+                        <input type="tel" id="phone" name="phone" placeholder="Telefon *" 
+                            onfocus="focusInput(this)" onblur="blurInput(this)" required>
                     </div>
                     <button type="submit" class="submit-button">Skicka</button>
                 </form>
@@ -197,6 +218,7 @@
                 Din webbläsare stödjer inte videouppspelning.
             </video>
         </div>
+        <div class="video-placeholder"></div>
     </section>
 
 
@@ -216,7 +238,9 @@
                 <p>Vice VD</p>
                 <p>Meta ads manager</p>
                 <p><strong>Telefon:</strong> <br>070-347 60 03</p>
-                <p><strong>E-post:</strong> <br>erik.bjornfot@secamarketing.se</p>
+                <p><strong>E-post:</strong> <br> 
+                    <a href="mailto:erik.bjornfot@secamarketing.se" class="email">erik.bjornfot@secamarketing.se</a>
+                </p>
             </div>
 
             <!-- Simon Kenttälä -->
@@ -225,7 +249,9 @@
                 <p>VD</p>
                 <p>Ekonomiansvarig</p>
                 <p><strong>Telefon:</strong> <br>026-560 96 67</p>
-                <p><strong>E-post:</strong> <br>info@secamarketing.se</p>
+                <p><strong>E-post:</strong> <br> 
+                    <a href="mailto:info@secamarketing.se" class="email">info@secamarketing.se</a>
+                </p>
             </div>
 
             <!-- Andrea Pelleriti -->
@@ -234,9 +260,60 @@
                 <p>Styrelseledamot</p>
                 <p>Systemansvarig</p>
                 <p><strong>Telefon:</strong> <br>026-669 80 23</p>
-                <p><strong>E-post:</strong> <br>andrea.pelleriti@secamarketing.se</p>
+                <p><strong>E-post:</strong> <br> 
+                    <a href="mailto:andrea.pelleriti@secamarketing.se" class="email">andrea.pelleriti@secamarketing.se</a>
+                </p>
             </div>
         </div>
+    </section>
+
+    
+    <section class="jquery-demo" style="padding: 2rem;">
+        <h2>Test för jQuery-effekter</h2>
+    
+        <!-- FadeTo-funktion -->
+        <p id="text1">Detta är textblock 1</p>
+        <p id="text2">Detta är textblock 2</p>
+        <button id="fadeButton">Ändra transparens</button>
+    
+        <!-- SlideToggle-meny -->
+        <div id="mainMenu" style="margin-top: 2rem; background-color: #007fff; color: white; padding: 10px; cursor: pointer; width: fit-content; border-radius: 5px;">
+            Meny (klicka)
+        </div>
+        <ul id="submenu" style="display: none; list-style: none; padding-left: 0;">
+            <li>Alternativ 1</li>
+            <li>Alternativ 2</li>
+            <li>Alternativ 3</li>
+        </ul>
+        
+        <!-- Draggable test -->
+        <h2 style="margin-top: 2rem;">Test för draggable</h2>
+
+        <div id="draggable-box" style="
+            width: 100px;
+            height: 100px;
+            background-color: #007fff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: grab;
+            user-select: none;
+            margin-top: 1rem;">
+            <p>Drag-Test!</p>
+        </div>
+
+        <!-- Canvas-demo: rotera en triangel -->
+        <h3 style="margin-top:2rem;">Test för rotation</h3>
+
+        <canvas id="demoCanvas" width="320" height="200"
+                style="border:1px solid #ddd;background:#fafafa;border-radius:8px;"></canvas>
+
+        <div style="margin-top:10px; display:flex; align-items:center; gap:8px;">
+        <button id="rotLeft" class="rotate-btn">Rotera -25°</button>
+        <button id="rotRight" class="rotate-btn">Rotera +25°</button>
+
     </section>
 
 
